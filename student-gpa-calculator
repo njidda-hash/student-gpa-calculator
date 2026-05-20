@@ -1,0 +1,62 @@
+# Student GPA Calculator
+
+# Function to calculate grade and grade point
+def calculate_grade(score):
+
+    if score >= 70:
+        return "A", 5
+
+    elif score >= 60:
+        return "B", 4
+
+    elif score >= 50:
+        return "C", 3
+
+    elif score >= 45:
+        return "D", 2
+
+    elif score >= 40:
+        return "E", 1
+
+    else:
+        return "F", 0
+
+
+# Ask user for number of courses
+number_of_courses = int(input("Enter number of courses: "))
+
+# Variables for GPA calculation
+total_grade_points = 0
+total_credit_units = 0
+
+# Loop through courses
+for course in range(number_of_courses):
+
+    print("\nCourse", course + 1)
+
+    # User inputs
+    course_name = input("Enter course name: ")
+    course_score = int(input("Enter course score: "))
+    credit_unit = int(input("Enter credit unit: "))
+
+    # Calculate grade
+    grade, grade_point = calculate_grade(course_score)
+
+    # Calculate points
+    course_grade_points = grade_point * credit_unit
+
+    # Add totals
+    total_grade_points += course_grade_points
+    total_credit_units += credit_unit
+
+    # Display course result
+    print("Grade:", grade)
+    print("Grade Point:", grade_point)
+
+# Calculate GPA
+gpa = total_grade_points / total_credit_units
+
+# Display final GPA
+print("\nTotal Grade Points =", total_grade_points)
+print("Total Credit Units =", total_credit_units)
+print("Final GPA =", round(gpa, 2))
